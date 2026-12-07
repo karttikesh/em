@@ -8,6 +8,8 @@
 				include ROOT."views/{$view}.view.php";
 				$content = ob_get_contents();
 				ob_end_clean();
+			}else{
+				return $this->error($request);
 			}
 			echo $content;
 		}
@@ -17,13 +19,11 @@
 		}
 
 		public function permission($request, $requiredRole){
-			if($requiredRole === 'All'){
-				if($request->user->isUser){
-					return $this->error($request, 400);
-				}
+			if($requiredRole === 'All' && $request->user->isUser){
+				return true;
 			}else if($requiredRole === $request->user->user->role){
 				return true;
 			}
-			return false;
+			return $this->error($request, 401);
 		}
 	}

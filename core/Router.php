@@ -57,8 +57,7 @@
 					$this->param[] = 404;
 				}
 			}
-
-			// $this->param = array_values($handler) ?? [];
+			
 			if(!empty($handler)){
 				array_push($this->param, array_values($handler));
 				array_unshift($this->param, $this->request());
