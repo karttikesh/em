@@ -1,10 +1,14 @@
 <?php   declare(strict_types=1);
     class Home extends Controller{
-        public function index($request){
-            return $this->render($request, 'home');
+        private Model $userModel;
+        public function __construct(){
+            $this->userModel = new UserModel();
         }
 
-        public function about($request){
+        public function index($request){
+            if($request->method === 'POST'){
+                prnt($request->postData, __FILE__, __LINE__, true);
+            }
             return $this->render($request, 'home');
         }
     }

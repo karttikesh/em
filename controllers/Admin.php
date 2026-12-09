@@ -3,7 +3,7 @@
         public function index($request){
             $context = ['title' => 'Admin Portal'];
             $this->permission($request, 'guest');
-            echo "Admin<br>";
+            $this->setLayout('admin');
             return $this->render($request, 'admin/admin', $context);
         }
     }

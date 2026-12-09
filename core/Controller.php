@@ -1,10 +1,11 @@
 <?php
 	class Controller{
-		protected function render($request, $view, $data = [], $layout = 'main'){
-			echo $this->content($view, $data, $layout);
+		private string $layout = 'main';
+		protected function render($request, string $view, array $data = []){
+			echo $this->content($view, $data, $this->layout);
 		}
 
-		private function content($view, $data, $layout): ?string{
+		private function content(string $view, array $data, string $layout): ?string{
 			extract($data);
 			if(file_exists(ROOT."views/{$view}.view.php")){
 				ob_start();
@@ -20,10 +21,12 @@
 				include ROOT."views/layout/{$layout}.layout.php";
 				$content = ob_get_contents();
 				ob_end_clean();
-			}else{
-				$content = '<p style="color:red;">Alert: Layout not found</p><hr>'.$content;
 			}
 			return $content;
+		}
+
+		public function setLayout(string $layout){
+			$this->layout = $layout;
 		}
 
 		public function error($request, $errorCode = 404, $message = ''){

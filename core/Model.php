@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
   class Model{
-    private $db_server = 'localhost';
+    private $db_server = DB_SERVER;
     private $db_user = DB_USER;
     private $db_password = DB_PASS;
     private $db_name = DB_NAME;

@@ -9,7 +9,21 @@
 			$method = $_SERVER['REQUEST_METHOD'];
 			array_shift($_GET);
 			$getData = $this->cleanData($_GET) ?? [];
-			$postData = $this->cleanData($_POST) ?? [];
+			$postData = [];
+			if($method === 'POST'){
+				if(isset($_POST['csrf'])){
+					if($_POST['csrf'] === $_SESSION['csrf']){
+						$postData = $this->cleanData($_POST);
+						unset($_SESSION['csrf']);
+					}else{
+						http_response_code(405);
+						die("Method not allowed...");
+					}					
+				}else{
+					http_response_code(405);
+					die("Method not allowed...");
+				}
+			}
 			$user = new User();
 			return toObject(['user' => $user, 'method' => $method, 'getData' => $getData, 'postData' => $postData]);
 		}
@@ -46,7 +60,7 @@
 			}
 
 			include ROOT."controllers/{$controller}.php";
-			$this->controller = new $controller($this->request());
+			$this->controller = new $controller();
 
 			if(isset($handler[0])){
 				if(method_exists($this->controller, $handler[0])){

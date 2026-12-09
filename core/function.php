@@ -67,6 +67,11 @@
 		echo '<script>location.href="'.$url.'"</script>';
 	}
 
+	function csrf(){
+		$csrf = $_SESSION['csrf'] = bin2hex(random_bytes(16));
+		return '<input type="hidden" name="csrf" value="'.$csrf.'">';
+	}
+
 	function alert(string $message, string $type = 'danger', int $for = 0){
 		$_SESSION['alert'] = [$message, $type, $for];
 	}

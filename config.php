@@ -16,6 +16,7 @@
     ];
     define('DEFINED_ROLE', $defined_role);
 
+    define('DB_SERVER', 'localhost');
     define('DB_USER', 'root');
     define('DB_PASS', 'PappuPassHoGaya2245');
-    define('DB_NAME', 'em');
+    define('DB_NAME', 'exp_mgr');
