@@ -10,14 +10,15 @@
                 'id' => 1,
                 'name' => 'Karttikesh Kumar',
                 'mobile' => '9973024161',
-                'role' => 'admin',
+                'role' => 'principal',
                 'username' => 'karttikesh',
                 'password' => 'Dilkyakare',
                 'profile' => ['dob' => '21-Oct-1983', 'gender' => 'male', 'city' => 'Darbhanga'],
             ];
             $this->user = toObject($user);
             // $this->user = null;
-            $this->isUser = $this->user ? true : false;
+            // $this->isUser = $this->user ? true : false;
+            $this->isUser = false;
             $this->isAdmin = $this->user->role === 'admin' ? true : false;
             $this->role = $this->user->role;
             $this->isSuperUser = $this->user->role === 'superUser' ? true : false;

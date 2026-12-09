@@ -29,14 +29,17 @@
             font-size: 4rem;
             color: #282829;
         }
-
         p{
-            /* width: clamp(50%, 60%, 80%); */
             width: 100%;
             padding: 0.5rem;
-            font-size: 1.5rem;
+            margin: 1rem;            
             font-weight: bold;
             text-align: center;
+        }
+
+        .description{
+            /* width: clamp(50%, 60%, 80%); */
+            font-size: 1.5rem;        
             color: #bf91ab;
             background-color: #1a010f;
             border-radius: 0.5rem;
@@ -58,7 +61,8 @@
             ];
         ?>
         <h1>ERROR <?= $errorCode ?></h1>
-        <p><?= $errorDiscription[$errorCode] ?></p>
+        <p class="description"><?= $errorDiscription[$errorCode] ?></p>
+        <p><?= $message ?></p>
     </main>
 </body>
 </html>

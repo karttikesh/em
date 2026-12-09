@@ -55,6 +55,7 @@
 				}else{
 					$this->method = 'error';
 					$this->param[] = 404;
+					$this->param[] = '';
 				}
 			}
 			
