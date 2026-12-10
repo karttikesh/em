@@ -8,13 +8,7 @@
 
     $protocol = $isHttps ? 'https://' : 'http://';
 
-    define("BASE_URL", $protocol.$_SERVER['HTTP_HOST'].'/');
-
-    $defined_role = [
-       'superUser' => 'Super User',
-       'admin' => 'Admin',
-    ];
-    define('DEFINED_ROLE', $defined_role);
+    define("BASE_URL", $protocol.$_SERVER['HTTP_HOST'].'/em/');
 
     define('DB_SERVER', 'localhost');
     define('DB_USER', 'root');

@@ -11,7 +11,7 @@
 			$getData = $this->cleanData($_GET) ?? [];
 			$postData = [];
 			if($method === 'POST'){
-				if(isset($_POST['csrf'])){
+				if(isset($_POST['csrf']) && isset($_SESSION['csrf'])){
 					if($_POST['csrf'] === $_SESSION['csrf']){
 						$postData = $this->cleanData($_POST);
 						unset($_SESSION['csrf']);

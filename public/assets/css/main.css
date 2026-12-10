@@ -1,3 +1,12 @@
+:root{
+	--primary-color : #030e6d;
+	--danger-color : #750404;
+	--success-color : #02470e;
+	--info-color : #3a3b3d;
+	--warning-color : #913d05;
+	--main-bg-color : #242425;
+}
+
 * {
 	margin: 0;
 	padding: 0;
@@ -11,7 +20,7 @@ html{
 .login-page{
 	width: 100%;
 	height: 100vh;
-	background-color: rgb(58, 57, 57);
+	background-color: var(--main-bg-color);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -69,3 +78,51 @@ html{
 		}
 	}
 }
+
+.alert{
+	max-width: 400px;
+	width: 80%;
+	padding: 1.4rem;
+	border: 2px solid black;
+	border-radius: 0.8rem;
+	box-shadow: 3px 3px 5px #2d2e2e;
+	position: absolute;
+	top: -500px;
+	left: 50%;
+	transform: translateX(-50%);
+	transition: all 0.3s linear;
+
+	&.show{
+		top: 100px;
+	}
+
+	&.alert-danger{
+		border-color: var(--danger-color);
+		color: var(--danger-color);
+		background-color: color-mix(in srgb, var(--danger-color) 20%, white);
+	}
+
+	&.alert-success{
+		border-color: var(--success-color);
+		color: var(--success-color);
+		background-color: color-mix(in srgb, var(--success-color) 20%, white);
+	}
+
+	&.alert-warning{
+		border-color: var(--warning-color);
+		color: var(--warning-color);
+		background-color: color-mix(in srgb, var(--warning-color) 20%, white);
+	}
+
+	&.alert-primary{
+		border-color: var(--primary-color);
+		color: var(--primary-color);
+		background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+	}
+
+	p{
+		text-align: center;
+		line-height: 125%;
+	}
+}
+

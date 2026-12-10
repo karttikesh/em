@@ -1,9 +1,19 @@
 <?php   declare(strict_types=1);
     class Admin extends Controller{
+        public function __construct(){
+            $this->setLayout('admin');
+        }
+
         public function index($request){
             $context = ['title' => 'Admin Portal'];
-            $this->permission($request, 'guest');
-            $this->setLayout('admin');
+            $this->permission($request, 'guest');            
             return $this->render($request, 'admin/admin', $context);
+        }
+
+        public function dashboard($request){
+            if($request->user->isGuest){
+                return redirect('home');
+            }
+            return $this->render($request, 'admin/admin');
         }
     }

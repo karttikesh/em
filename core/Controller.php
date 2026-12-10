@@ -29,6 +29,13 @@
 			$this->layout = $layout;
 		}
 
+		public function registerModel($model){
+			if(file_exists(ROOT."models/{$model}.php")){
+				include ROOT."models/{$model}.php";
+				return new $model;
+			}
+		}
+
 		public function error($request, $errorCode = 404, $message = ''){
 			http_response_code($errorCode);
 			$context = [
@@ -39,12 +46,7 @@
 			die();
 		}
 
-		public function permission($request, $requiredRole){
-			if($requiredRole === $request->user->user->role){
-				return true;
-			}else if($requiredRole === 'guest' && ! $request->user->isUser){
-				return true;
-			}
-			return $this->error($request, 403);
+		public function permission($request, $requiredRole = 'isUser'){
+			return $request->user->$requiredRole;
 		}
 	}

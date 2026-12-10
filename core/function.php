@@ -72,8 +72,8 @@
 		return '<input type="hidden" name="csrf" value="'.$csrf.'">';
 	}
 
-	function alert(string $message, string $type = 'danger', int $for = 0){
-		$_SESSION['alert'] = [$message, $type, $for];
+	function alert(string $message, string $type = 'danger'){
+		$_SESSION['alert'] = [$message, $type];
 	}
 
 	function getAlert(): ?array{
