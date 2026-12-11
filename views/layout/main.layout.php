@@ -20,16 +20,6 @@
     ?>
     <?= $content ?>
 
-    <script>
-        const alertMsg = document.querySelector('.alert');
-        if(alertMsg){
-            setTimeout(() =>{
-                alertMsg.classList.add('show');
-            }, 2000)
-            setTimeout(() =>{
-                alertMsg.classList.remove('show');
-            }, 6000)
-        }
-    </script>
+    <script src="assets/js/function.js"></script>
 </body>
 </html>

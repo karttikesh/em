@@ -92,7 +92,7 @@ html{
 	transform: translateX(-50%);
 	transition: all 0.3s linear;
 
-	&.show{
+	&.alert-show{
 		top: 100px;
 	}
 

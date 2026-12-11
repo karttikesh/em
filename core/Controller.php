@@ -37,12 +37,13 @@
 		}
 
 		public function error($request, $errorCode = 404, $message = ''){
+			$this->layout = '';
 			http_response_code($errorCode);
 			$context = [
 				'errorCode' => $errorCode, 
 				'message' => $message,
 			];
-			$this->render($request, 'error', $context, "");
+			$this->render($request, 'error', $context);
 			die();
 		}
 

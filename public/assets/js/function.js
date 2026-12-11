@@ -79,7 +79,9 @@ if(mainMenu){
 window.addEventListener('load', () => {
   const alertElement = document.querySelector('.alert');
   if(alertElement){
-    alertElement.classList.add('alert-show');
+    setTimeout(() =>{
+      alertElement.classList.add('alert-show');
+    }, 1000);
     setTimeout(() =>{
       alertElement.classList.remove('alert-show');
     }, 5000);

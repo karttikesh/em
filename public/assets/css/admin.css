@@ -1,9 +1,158 @@
+:root{
+	--primary-color : #030e6d;
+	--danger-color : #750404;
+	--success-color : #02470e;
+	--info-color : #3a3b3d;
+	--warning-color : #832a07;
+	--dark-color: #111;
+	--light-color: #e8e9f1;
+	--main-bg-color : #242425;
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+	font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-  background-color: aqua;
+    background-color: #e6e9ec;
+}
+
+nav{
+	width: 100%;
+	padding: 0.5rem 1rem;
+	margin-bottom: 2rem;
+	background-color: #9cc2f5;
+	box-shadow: 0px 2px 4px #313233;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	.nav-links{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.7rem;
+
+		ul{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			li{
+				display: inline-block;
+				list-style: none;
+			}
+		}
+	}
+}
+
+/* Change password page */
+.change-password{
+	form{
+		max-width: 400px;
+		width: 90%;
+		margin: auto;
+		padding: 2rem;
+		border-radius: 0.4rem;
+		background-color: var(--info-color);
+
+		input{
+			width: 100%;
+			outline: none;
+			border: none;
+			border-radius: 0.7rem;
+			padding: 0.8rem 1.1rem;
+			margin-bottom: 1.2rem;
+		}
+	}
+}
+
+/* 
+==================================================
+
+===============		UTILITY		==================
+
+===================================================
+
+*/
+
+.btn{
+	padding: 0.6rem 1rem;
+	text-decoration: none;
+	font-size: 1.2rem;
+	font-weight: 500;
+	color: var(--light-color);
+	border: none;
+	outline: none;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+
+	&.btn-primary{
+		background-color: var(--primary-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--primary-color) 90%, white);
+		}
+	}
+
+	&.btn-danger{
+		background-color: var(--danger-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--danger-color) 90%, white);
+		}
+	}
+
+	&.btn-warning{
+		background-color: var(--warning-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--warning-color) 90%, white);
+		}
+	}
+
+	&.btn-success{
+		background-color: var(--success-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--success-color) 90%, white);
+		}
+	}
+
+	&.btn-info{
+		background-color: var(--info-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--info-color) 90%, white);
+		}
+	}
+
+	&.btn-light{
+		background-color: var(--light-color);
+		color: var(--dark-color);
+		&:hover{
+			background-color: color-mix(in srgb, var(--light-color) 90%, black);
+		}
+	}
+}
+
+.text-center{
+	text-align: center;
+}
+
+div:has(.input-eye){
+	position: relative;
+}
+
+input:has(+ .input-eye){
+	position: relative;
+}
+
+.input-eye{
+	position: absolute;
+	top: 50%;
+	right: 1rem;
+	transform: translateY(-50%);
 }

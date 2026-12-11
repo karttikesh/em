@@ -16,4 +16,8 @@
             }
             return $this->render($request, 'admin/admin');
         }
+
+        public function change_password($request){
+            return $this->render($request, 'admin/change_password');
+        }
     }

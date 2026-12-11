@@ -63,8 +63,8 @@
 			$this->controller = new $controller();
 
 			if(isset($handler[0])){
-				if(method_exists($this->controller, $handler[0])){
-					$this->method = $handler[0];
+				if(method_exists($this->controller, strtolower($handler[0]))){
+					$this->method = strtolower($handler[0]);
 					unset($handler[0]);
 				}else{
 					$this->method = 'error';
